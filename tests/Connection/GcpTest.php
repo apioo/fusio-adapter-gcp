@@ -23,6 +23,7 @@ namespace Fusio\Adapter\Gcp\Tests\Connection;
 
 use Fusio\Adapter\Gcp\Connection\Gcp;
 use Fusio\Adapter\Gcp\Tests\GcpTestCase;
+use Fusio\Engine\ConfigurableInterface;
 use Fusio\Engine\Form\Builder;
 use Fusio\Engine\Form\Container;
 use Fusio\Engine\Form\Element\Input;
@@ -39,7 +40,7 @@ use Google\Cloud\Core\ServiceBuilder;
  */
 class GcpTest extends GcpTestCase
 {
-    public function testGetConnection()
+    public function testGetConnection(): void
     {
         /** @var Gcp $connectionFactory */
         $connectionFactory = $this->getConnectionFactory()->factory(Gcp::class);
@@ -53,11 +54,13 @@ class GcpTest extends GcpTestCase
         $this->assertInstanceOf(ServiceBuilder::class, $connection);
     }
 
-    public function testConfigure()
+    public function testConfigure(): void
     {
         $connection = $this->getConnectionFactory()->factory(Gcp::class);
         $builder    = new Builder();
         $factory    = $this->getFormElementFactory();
+
+        $this->assertInstanceOf(ConfigurableInterface::class, $connection);
 
         $connection->configure($builder, $factory);
 

@@ -14,11 +14,11 @@
   "require": {
     "php": ">=8.1",
     "fusio/engine": "^6.0",
-    "google/cloud": "^0.176.0"
+    "google/cloud": "^0.300.0"
   },
   "require-dev": {
-    "phpunit/phpunit": "^10.0",
-    "vimeo/psalm": "^6.0"
+    "phpunit/phpunit": "^12.0",
+    "phpstan/phpstan": "^2.1"
   },
   "autoload": {
     "psr-4": {
