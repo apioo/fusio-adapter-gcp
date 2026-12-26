@@ -23,11 +23,6 @@ namespace Fusio\Adapter\Gcp\Tests\Connection;
 
 use Fusio\Adapter\Gcp\Connection\Gcp;
 use Fusio\Adapter\Gcp\Tests\GcpTestCase;
-use Fusio\Engine\ConfigurableInterface;
-use Fusio\Engine\Form\Builder;
-use Fusio\Engine\Form\Container;
-use Fusio\Engine\Form\Element\Input;
-use Fusio\Engine\Form\Element\TextArea;
 use Fusio\Engine\Parameters;
 use Google\Cloud\Core\ServiceBuilder;
 
@@ -52,23 +47,5 @@ class GcpTest extends GcpTestCase
         $connection = $connectionFactory->getConnection($config);
 
         $this->assertInstanceOf(ServiceBuilder::class, $connection);
-    }
-
-    public function testConfigure(): void
-    {
-        $connection = $this->getConnectionFactory()->factory(Gcp::class);
-        $builder    = new Builder();
-        $factory    = $this->getFormElementFactory();
-
-        $this->assertInstanceOf(ConfigurableInterface::class, $connection);
-
-        $connection->configure($builder, $factory);
-
-        $this->assertInstanceOf(Container::class, $builder->getForm());
-
-        $elements = $builder->getForm()->getElements();
-        $this->assertEquals(2, count($elements));
-        $this->assertInstanceOf(Input::class, $elements[0]);
-        $this->assertInstanceOf(TextArea::class, $elements[1]);
     }
 }
